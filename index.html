@@ -1,30 +1,486 @@
-<html>
+<!DOCTYPE html>
+<html lang="ja">
 <head>
-<title>トップページA</title>
-<!-- Start of HubSpot Embed Code -->
-<script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/51544804.js"></script>
-<!-- End of HubSpot Embed Code -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprocket CRM | 顧客管理からマーケ・営業・サポートまでをひとつに（デモ用ダミーサイト）</title>
 <meta name="robots" content="noindex">
+<style>
+  :root {
+    --navy: #2d3e50;
+    --navy-deep: #1f2d3d;
+    --orange: #ff5c35;
+    --orange-dark: #e04a26;
+    --teal: #00a4bd;
+    --ink: #33475b;
+    --muted: #516f90;
+    --line: #dfe3eb;
+    --bg-soft: #f5f8fa;
+    --white: #ffffff;
+    --radius: 8px;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img, svg { max-width: 100%; display: block; }
+  h1, h2, h3, h4 { color: var(--navy-deep); line-height: 1.35; margin: 0 0 .5em; }
+  p { margin: 0 0 1em; }
+  :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+  .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* ===== Demo notice ===== */
+  .demo-bar {
+    background: var(--navy-deep);
+    color: #cbd6e2;
+    font-size: 12px;
+    text-align: center;
+    padding: 6px 12px;
+  }
+
+  /* ===== Buttons ===== */
+  .btn {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 12px 24px;
+    border-radius: 4px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+    text-align: center;
+  }
+  .btn-primary { background: var(--orange); color: #fff; }
+  .btn-primary:hover { background: var(--orange-dark); }
+  .btn-outline { border-color: var(--navy); color: var(--navy); background: transparent; }
+  .btn-outline:hover { background: var(--navy); color: #fff; }
+  .btn-sm { padding: 8px 16px; font-size: 14px; }
+
+  /* ===== Header ===== */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner { display: flex; align-items: center; gap: 32px; height: 68px; }
+  .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 20px; color: var(--navy-deep); }
+  .logo-mark {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--orange);
+    position: relative;
+  }
+  .logo-mark::after {
+    content: ""; position: absolute; inset: 7px;
+    background: #fff; border-radius: 50%;
+  }
+  .nav { display: flex; gap: 24px; font-size: 14px; font-weight: 600; }
+  .nav a { padding: 8px 0; color: var(--ink); border-bottom: 2px solid transparent; }
+  .nav a:hover { border-bottom-color: var(--orange); }
+  .header-actions { margin-left: auto; display: flex; align-items: center; gap: 16px; font-size: 14px; font-weight: 600; }
+
+  /* ===== Hero ===== */
+  .hero {
+    background: linear-gradient(180deg, #fff6f3 0%, #fff 100%);
+    padding: 80px 0 72px;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  .hero h1 { font-size: clamp(30px, 4.2vw, 48px); letter-spacing: -.01em; }
+  .hero p.lead { font-size: 18px; color: var(--muted); max-width: 34em; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .hero-note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+  /* Fake product screen */
+  .mock {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(31, 45, 61, .12);
+    overflow: hidden;
+  }
+  .mock-top { display: flex; gap: 6px; padding: 10px 14px; background: var(--bg-soft); border-bottom: 1px solid var(--line); }
+  .mock-top span { width: 10px; height: 10px; border-radius: 50%; background: #cbd6e2; }
+  .mock-body { padding: 18px; display: grid; gap: 14px; }
+  .mock-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .mock-title { font-weight: 700; font-size: 14px; color: var(--navy-deep); }
+  .pill { font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 99px; background: #e5f5f8; color: #00778a; }
+  .pill.orange { background: #ffe9e3; color: #c2370f; }
+  .bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; align-items: end; height: 110px; }
+  .bars i { display: block; background: var(--teal); border-radius: 4px 4px 0 0; opacity: .85; }
+  .bars i:nth-child(1) { height: 35%; } .bars i:nth-child(2) { height: 50%; }
+  .bars i:nth-child(3) { height: 42%; } .bars i:nth-child(4) { height: 68%; }
+  .bars i:nth-child(5) { height: 80%; background: var(--orange); opacity: 1; }
+  .bars i:nth-child(6) { height: 95%; background: var(--orange); opacity: 1; }
+  .mock-list { display: grid; gap: 8px; }
+  .mock-item { display: flex; align-items: center; gap: 10px; font-size: 13px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; }
+  .avatar { width: 26px; height: 26px; border-radius: 50%; background: #cbd6e2; flex: none; }
+
+  /* ===== Trust strip ===== */
+  .trust { padding: 36px 0; border-bottom: 1px solid var(--line); }
+  .trust p { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+  .trust-logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; font-weight: 800; color: #9aa9bb; font-size: 18px; letter-spacing: .02em; }
+
+  /* ===== Sections ===== */
+  section { padding: 80px 0; }
+  .section-head { max-width: 40em; margin: 0 auto 48px; text-align: center; }
+  .section-head h2 { font-size: clamp(24px, 3vw, 34px); }
+  .section-head p { color: var(--muted); }
+  .bg-soft { background: var(--bg-soft); }
+
+  /* Hubs */
+  .hubs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .hub {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px; border-top: 4px solid var(--orange);
+    display: flex; flex-direction: column;
+  }
+  .hub:nth-child(2) { border-top-color: var(--teal); }
+  .hub:nth-child(3) { border-top-color: #6a78d1; }
+  .hub:nth-child(4) { border-top-color: #f5c26b; }
+  .hub h3 { font-size: 18px; }
+  .hub p { font-size: 14px; color: var(--muted); flex: 1; }
+  .hub a { font-weight: 700; font-size: 14px; color: var(--orange-dark); }
+  .hub a:hover { text-decoration: underline; }
+
+  /* Feature split */
+  .split { max-width: 720px; margin: 0 auto; }
+  .split + .split { margin-top: 56px; }
+  .split h3 { font-size: 26px; }
+  .split ul { padding-left: 1.2em; color: var(--muted); }
+  .split li { margin-bottom: .4em; }
+
+  /* Stats */
+  .stats { background: var(--navy); color: #fff; }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; text-align: center; }
+  .stat-num { font-size: 44px; font-weight: 800; color: #fff; line-height: 1.2; }
+  .stat-label { color: #cbd6e2; font-size: 14px; }
+  .stats-note { text-align: center; font-size: 12px; color: #9fb0c3; margin: 28px 0 0; }
+
+  /* Testimonial */
+  .quote { max-width: 760px; margin: 0 auto; text-align: center; }
+  .quote blockquote { font-size: 22px; line-height: 1.7; color: var(--navy-deep); margin: 0 0 20px; font-weight: 600; }
+  .quote cite { font-style: normal; font-size: 14px; color: var(--muted); }
+
+  /* Pricing */
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .plan { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; }
+  .plan.featured { border: 2px solid var(--orange); position: relative; }
+  .plan.featured::before {
+    content: "人気"; position: absolute; top: -13px; left: 24px;
+    background: var(--orange); color: #fff; font-size: 12px; font-weight: 700;
+    padding: 2px 12px; border-radius: 99px;
+  }
+  .plan h3 { font-size: 20px; }
+  .price { font-size: 32px; font-weight: 800; color: var(--navy-deep); margin: 8px 0 4px; }
+  .price small { font-size: 14px; font-weight: 600; color: var(--muted); }
+  .plan ul { list-style: none; padding: 0; margin: 16px 0 24px; flex: 1; font-size: 14px; color: var(--muted); }
+  .plan li { padding-left: 22px; position: relative; margin-bottom: 8px; }
+  .plan li::before { content: "✓"; position: absolute; left: 0; color: var(--teal); font-weight: 800; }
+  .pricing-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+
+  /* CTA band */
+  .cta-band { background: linear-gradient(135deg, var(--navy-deep), var(--navy)); text-align: center; color: #fff; }
+  .cta-band h2 { color: #fff; font-size: clamp(24px, 3vw, 34px); }
+  .cta-band p { color: #cbd6e2; }
+  .cta-band .hero-cta { justify-content: center; }
+  .cta-band .btn-outline { border-color: #fff; color: #fff; }
+  .cta-band .btn-outline:hover { background: #fff; color: var(--navy-deep); }
+
+  /* Footer */
+  footer { background: var(--navy-deep); color: #9fb0c3; padding: 56px 0 32px; font-size: 14px; }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; }
+  footer h4 { color: #fff; font-size: 14px; margin-bottom: 12px; }
+  footer ul { list-style: none; padding: 0; margin: 0; }
+  footer li { margin-bottom: 8px; }
+  footer a:hover { color: #fff; text-decoration: underline; }
+  footer .logo { color: #fff; margin-bottom: 12px; }
+  .copyright { border-top: 1px solid #3a4b5e; margin-top: 40px; padding-top: 20px; font-size: 12px; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hubs { grid-template-columns: repeat(2, 1fr); }
+    .plans { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav { display: none; }
+  }
+  @media (max-width: 560px) {
+    section { padding: 56px 0; }
+    .hero { padding: 48px 0; }
+    .hubs, .stats-grid { grid-template-columns: 1fr; }
+    .header-actions .login { display: none; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
 </head>
 <body>
-<p>トップページAです</p>
-<ul>
-    <li><a href="page-a1.html">ページA1</a></li>
-    <li><a href="page-a2.html">ページA2</a></li>
-    <li><a href="embed.html">埋め込み</a></li>
-</ul>
 
-<p>Bへのリンク</p>
-<ul>
-    <li><a href="https://gleeful-semifreddo-4bd6fc.netlify.app">Bトップ</a></li>
-    <li><a href="https://gleeful-semifreddo-4bd6fc.netlify.app/page-b1.html">ページB1</a></li>
-    <li><a href="https://gleeful-semifreddo-4bd6fc.netlify.app/page-b2.html">ページB2</a></li>
-</ul>
+<div class="demo-bar">これはウィジェット表示デモ用のダミーサイトです。表示内容は架空のものです。</div>
 
-<p>フォーム</p>
-<ul>
-    <li><a href="https://share.hsforms.com/1TVbfu8yYRIa6kKQyz6rS5wuos84">フォーム</a></li>
-</ul>
+<!-- ===== Header ===== -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#" class="logo" aria-label="Sprocket CRM トップ">
+      <span class="logo-mark" aria-hidden="true"></span>Sprocket CRM
+    </a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="#products">製品</a>
+      <a href="#features">機能</a>
+      <a href="#pricing">料金</a>
+      <a href="#customers">導入事例</a>
+      <a href="#resources">リソース</a>
+      <a href="page-a1.html">詳細A1</a>
+      <a href="page-a2.html">詳細A2</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#" class="login">ログイン</a>
+      <a href="#pricing" class="btn btn-primary btn-sm">無料で始める</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <h1>顧客との関係を、ひとつの画面で。</h1>
+        <p class="lead">マーケティング、営業、カスタマーサポートの情報をひとつのCRMにまとめます。部門をまたいだ顧客対応を、同じデータで進められます。</p>
+        <div class="hero-cta">
+          <a href="#pricing" class="btn btn-primary">無料で始める</a>
+          <a href="#features" class="btn btn-outline">デモを見る</a>
+        </div>
+        <p class="hero-note">クレジットカード不要。無料プランはずっと利用できます。</p>
+      </div>
+
+      <div class="mock" aria-hidden="true">
+        <div class="mock-top"><span></span><span></span><span></span></div>
+        <div class="mock-body">
+          <div class="mock-row">
+            <span class="mock-title">今月の商談サマリー</span>
+            <span class="pill">ダミーデータ</span>
+          </div>
+          <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="mock-list">
+            <div class="mock-item"><span class="avatar"></span>株式会社サンプル商事 <span class="pill orange" style="margin-left:auto">提案中</span></div>
+            <div class="mock-item"><span class="avatar"></span>テスト工業株式会社 <span class="pill" style="margin-left:auto">契約手続き</span></div>
+            <div class="mock-item"><span class="avatar"></span>デモ物産株式会社 <span class="pill orange" style="margin-left:auto">初回面談</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Trust ===== -->
+  <div class="trust">
+    <div class="container">
+      <p>多くの企業がSprocket CRMを利用しています（架空の企業名です）</p>
+      <div class="trust-logos" aria-hidden="true">
+        <span>ACME</span><span>Northwind</span><span>Globex</span><span>Initech</span><span>Umbrella</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Products ===== -->
+  <section id="products">
+    <div class="container">
+      <div class="section-head">
+        <h2>目的に合わせて選べる4つのハブ</h2>
+        <p>単体でも、組み合わせても使えます。すべて同じ顧客データを参照します。</p>
+      </div>
+      <div class="hubs">
+        <article class="hub">
+          <h3>マーケティング</h3>
+          <p>メール配信、フォーム、ランディングページで見込み客を集め、育成します。</p>
+          <a href="#">詳しく見る</a>
+        </article>
+        <article class="hub">
+          <h3>セールス</h3>
+          <p>商談管理、メール連携、通話記録で営業活動の履歴をまとめます。</p>
+          <a href="#">詳しく見る</a>
+        </article>
+        <article class="hub">
+          <h3>サービス</h3>
+          <p>問い合わせの受付から解決までをチケットで管理し、対応状況を共有します。</p>
+          <a href="#">詳しく見る</a>
+        </article>
+        <article class="hub">
+          <h3>コンテンツ</h3>
+          <p>Webサイトやブログを、コードを書かずに作成・更新できます。</p>
+          <a href="#">詳しく見る</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Features ===== -->
+  <section class="bg-soft" id="features">
+    <div class="container">
+      <div class="section-head">
+        <h2>日々の業務で使う機能</h2>
+        <p>設定に時間をかけず、すぐに使い始められる機能を揃えています。</p>
+      </div>
+
+      <div class="split">
+        <div class="split-text">
+          <h3>顧客情報をひとつの履歴にまとめる</h3>
+          <p>メール、通話、フォーム送信、商談の経緯を、顧客ごとのタイムラインで確認できます。</p>
+          <ul>
+            <li>担当者が変わっても経緯を引き継げる</li>
+            <li>部門をまたいで同じ情報を参照できる</li>
+            <li>CSVからの一括インポートに対応</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="split-text">
+          <h3>繰り返し作業を自動化する</h3>
+          <p>条件に応じたメール送信や担当者の割り当てを、ワークフローで自動実行します。</p>
+          <ul>
+            <li>フォーム送信を起点にした自動対応</li>
+            <li>商談ステージ変更時の通知</li>
+            <li>テンプレートから始められる</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Stats ===== -->
+  <section class="stats" id="customers-stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div><div class="stat-num">12,000+</div><div class="stat-label">導入企業数（ダミー値）</div></div>
+        <div><div class="stat-num">35%</div><div class="stat-label">商談化率の改善（ダミー値）</div></div>
+        <div><div class="stat-num">4.6 / 5</div><div class="stat-label">ユーザー評価（ダミー値）</div></div>
+      </div>
+      <p class="stats-note">※ 数値はデモ用の架空のものです。</p>
+    </div>
+  </section>
+
+  <!-- ===== Testimonial ===== -->
+  <section id="customers">
+    <div class="container quote">
+      <blockquote>「営業とサポートが同じ顧客情報を見られるようになり、引き継ぎの確認が減りました。」</blockquote>
+      <cite>サンプル商事株式会社　営業部　山田 太郎（架空の人物）</cite>
+    </div>
+  </section>
+
+  <!-- ===== Pricing ===== -->
+  <section class="bg-soft" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <h2>料金プラン</h2>
+        <p>無料プランから始めて、必要になったときに切り替えられます。</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <h3>無料</h3>
+          <div class="price">¥0<small> / 月</small></div>
+          <ul>
+            <li>顧客・商談の管理</li>
+            <li>フォーム作成</li>
+            <li>メール連携</li>
+          </ul>
+          <a href="#" class="btn btn-outline">無料で始める</a>
+        </article>
+        <article class="plan featured">
+          <h3>スターター</h3>
+          <div class="price">¥2,700<small> / 月〜</small></div>
+          <ul>
+            <li>無料プランのすべての機能</li>
+            <li>メール配信（月5,000通まで）</li>
+            <li>簡易ワークフロー</li>
+          </ul>
+          <a href="#" class="btn btn-primary">スターターを選ぶ</a>
+        </article>
+        <article class="plan">
+          <h3>プロフェッショナル</h3>
+          <div class="price">¥96,000<small> / 月〜</small></div>
+          <ul>
+            <li>スターターのすべての機能</li>
+            <li>高度なワークフロー</li>
+            <li>レポートの作成・共有</li>
+          </ul>
+          <a href="#" class="btn btn-outline">お問い合わせ</a>
+        </article>
+      </div>
+      <p class="pricing-note">※ 価格はデモ用の架空のものです。</p>
+    </div>
+  </section>
+
+  <!-- ===== Resources ===== -->
+  <section id="resources">
+    <div class="container">
+      <div class="section-head">
+        <h2>学習リソース</h2>
+        <p>導入前の情報収集から運用まで、ガイドや資料を用意しています。</p>
+      </div>
+      <div class="hubs" style="grid-template-columns: repeat(3, 1fr);">
+        <article class="hub"><h3>ブログ</h3><p>マーケティングと営業の実践ノウハウを掲載しています。</p><a href="#">記事を読む</a></article>
+        <article class="hub"><h3>資料ダウンロード</h3><p>テンプレートやホワイトペーパーを無料で入手できます。</p><a href="#">資料を見る</a></article>
+        <article class="hub"><h3>ヘルプセンター</h3><p>設定方法やよくある質問をまとめています。</p><a href="#">ヘルプを見る</a></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-band">
+    <div class="container">
+      <h2>まずは無料で試してみませんか</h2>
+      <p>アカウント作成は数分で完了します。</p>
+      <div class="hero-cta">
+        <a href="#pricing" class="btn btn-primary">無料で始める</a>
+        <a href="#" class="btn btn-outline">相談する</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="logo"><span class="logo-mark" aria-hidden="true"></span>Sprocket CRM</a>
+        <p>デモ用のダミーサイトです。<br>実在の製品・企業とは関係ありません。</p>
+      </div>
+      <div>
+        <h4>製品</h4>
+        <ul><li><a href="#">マーケティング</a></li><li><a href="#">セールス</a></li><li><a href="#">サービス</a></li><li><a href="#">コンテンツ</a></li></ul>
+      </div>
+      <div>
+        <h4>リソース</h4>
+        <ul><li><a href="#">ブログ</a></li><li><a href="#">資料ダウンロード</a></li><li><a href="#">ヘルプセンター</a></li></ul>
+      </div>
+      <div>
+        <h4>会社情報</h4>
+        <ul><li><a href="#">会社概要</a></li><li><a href="#">採用情報</a></li><li><a href="#">お問い合わせ</a></li></ul>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Sprocket CRM (Demo). All rights reserved.</div>
+  </div>
+</footer>
+
+<!--
+  ============================================================
+  ウィジェット埋め込み位置（デモ用）
+  デモ対象のウィジェットのスクリプトタグ／埋め込みコードを、
+  この </body> 直前に貼り付けてください。
+  ============================================================
+-->
 
 </body>
 </html>
